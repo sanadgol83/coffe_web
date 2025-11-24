@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <defs>
+    <linearGradient id="g7" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#11998e"/>
+      <stop offset="1" stop-color="#38ef7d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#g7)"/>
+  <circle cx="100" cy="380" r="80" fill="rgba(0,0,0,0.2)"/>
+  <text x="40" y="80" font-family="system-ui, Arial" font-size="56" fill="#fff" font-weight="700">Tea</text>
+</svg>
+

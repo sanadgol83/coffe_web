@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <defs>
+    <linearGradient id="g4" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9966"/>
+      <stop offset="1" stop-color="#ff5e62"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#g4)"/>
+  <circle cx="120" cy="120" r="70" fill="rgba(255,255,255,0.2)"/>
+  <text x="40" y="80" font-family="system-ui, Arial" font-size="56" fill="#fff" font-weight="700">Cappuccino</text>
+</svg>
+

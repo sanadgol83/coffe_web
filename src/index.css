@@ -1,0 +1,219 @@
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --muted: #bfbfbf;
+  --accent: #fff;
+  --border: #2a2a2a;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+/* Hide scrollbar but keep scrolling */
+/* Move scrolling to .app-content and hide root scrollbars */
+html, body { overflow: hidden; scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+
+#root { position: relative; overflow-x: hidden; }
+.snow-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.app-content { position: relative; z-index: 1; height: 100%; overflow: auto; }
+/* Hide scrollbars on the actual scroller */
+.app-content { scrollbar-width: none; -ms-overflow-style: none; }
+.app-content::-webkit-scrollbar { display: none; }
+
+.snow-layer {
+  position:absolute; inset: -50px 0 0 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff 99%, rgba(255,255,255,0)),
+    radial-gradient(3px 3px at 120px 80px, #fff 99%, rgba(255,255,255,0)),
+    radial-gradient(2px 2px at 220px 50px, #fff 99%, rgba(255,255,255,0)),
+    radial-gradient(3px 3px at 320px 120px, #fff 99%, rgba(255,255,255,0)),
+    radial-gradient(2px 2px at 420px 20px, #fff 99%, rgba(255,255,255,0));
+  background-repeat: repeat;
+  opacity: 0.35;
+  will-change: background-position;
+}
+.snow-layer.l1 { background-size: 400px 400px; animation: snowDrift1 22s linear infinite; filter: blur(0.5px); }
+.snow-layer.l2 { background-size: 600px 600px; animation: snowDrift2 36s linear infinite; opacity: 0.25; filter: blur(1px); }
+.snow-layer.l3 { background-size: 800px 800px; animation: snowDrift3 54s linear infinite; opacity: 0.18; filter: blur(1.5px); }
+
+@keyframes snowDrift1 { from { background-position: 0 0; } to { background-position: -80px 400px; } }
+@keyframes snowDrift2 { from { background-position: 0 0; } to { background-position: -120px 600px; } }
+@keyframes snowDrift3 { from { background-position: 0 0; } to { background-position: -160px 800px; } }
+
+/* Mobile: disable snow on Chrome, enable on Firefox, keep snow-ice */
+@media (max-width: 600px) {
+  .snow-layer { display: none; }
+  .snow-ice { animation-duration: 8s; }
+}
+
+/* Enable snow on mobile Firefox only */
+@-moz-document url-prefix() {
+  @media (max-width: 600px) {
+    .snow-layer { display: block !important; }
+  }
+}
+
+/* Desktop: ensure both work */
+@media (min-width: 601px) {
+  .snow-layer { 
+    display: block !important; 
+    opacity: 0.35 !important;
+  }
+  .snow-ice { 
+    animation: snowPulse 6s ease-in-out infinite !important;
+  }
+}
+
+
+a { color: var(--fg); text-decoration: none; }
+
+button {
+  background: #111;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+}
+
+input, select, textarea {
+  background: #0d0d0d;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+}
+
+.container { max-width: 1080px; margin: 0 auto; padding: 1rem; }
+.grid { display: grid; gap: 1rem; }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: #0b0b0b; border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+.divider { height: 1px; background: var(--border); margin: 1rem 0; }
+
+.tabs { display:flex; gap:0.5rem; flex-wrap:wrap; }
+.tab { padding:0.5rem 0.9rem; border:1px solid var(--border); border-radius:999px; background:#0d0d0d; color:var(--muted); cursor:pointer; font-size: 0.95rem; }
+.tab.active { background:#fff; color:#000; border-color:#fff; }
+.pay-tabs { display:flex; gap:0.5rem; flex-wrap:wrap; }
+
+.header { position:sticky; top:0; background:rgba(0,0,0,0.7); backdrop-filter:saturate(120%) blur(8px); border-bottom:1px solid var(--border); z-index:10; }
+
+/* Desktop brand size */
+.brand { font-size: 1.2rem; }
+
+/* Base nav link size */
+header nav a { font-size: 1rem; }
+
+/* Snow melt animation for the word "Snow" */
+.snow-ice {
+  display: inline-block;
+  padding: 0 6px;
+  color: var(--fg);
+  position: relative;
+  animation: snowPulse 6s ease-in-out infinite;
+}
+
+@keyframes snowPulse {
+  0% { opacity: 1; }
+  45% { opacity: 0.05; }
+  55% { opacity: 0.05; }
+  100% { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0.75rem; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .card { padding: 0.85rem; }
+  .brand { display:inline-block; max-width: 65%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.95rem; }
+  header nav { gap: 0.75rem !important; }
+  .checkout-grid { grid-template-columns: 1fr !important; }
+  .checkout-grid .card { padding: 0.9rem; }
+  .checkout-grid input { font-size: 1rem; }
+  
+  /* Mobile table selection buttons */
+  .checkout-grid .card > div > div:last-child {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  
+  .checkout-grid .card > div > div:last-child > div {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .checkout-grid .card > div > div:last-child > div button {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    font-size: 14px !important;
+  }
+  
+  /* Mobile customer info grid */
+  .customer-info-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+  
+  .customer-info-grid > div {
+    text-align: center;
+  }
+  
+  .customer-info-grid h4 {
+    text-align: center !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  /* Mobile total amount */
+  .total-amount {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+  }
+  
+  .total-amount span:first-child {
+    font-size: 0.9rem !important;
+    color: #bfbfbf !important;
+  }
+  
+  .total-amount span:last-child {
+    font-size: 1.1rem !important;
+    font-weight: bold !important;
+  }
+}
+
+/* Desktop enhancements */
+@media (min-width: 1024px) {
+  .brand { font-size: 1.4rem; }
+  .tab { font-size: 1.2rem; padding: 0.7rem 1.1rem; }
+  header nav a { font-size: 1.25rem; }
+  .pay-tabs { flex-wrap: nowrap; }
+  .pay-tabs .tab { font-size: 1rem; padding: 0.6rem 1rem; white-space: nowrap; }
+}
+
+/* Animated placeholders for Checkout inputs */
+.animated-placeholder-wrap { position: relative; }
+.animated-placeholder {
+  position: absolute;
+  left: 0.8rem; /* align with input padding */
+  top: 50%;
+  transform: translateY(-50%);
+  color: #bfbfbf;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity 300ms ease;
+  text-align: left;
+}
+.animated-placeholder.hidden { opacity: 0; }
